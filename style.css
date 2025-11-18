@@ -1,0 +1,1116 @@
+/* ===== [Refatorado] Base & Variáveis ===== */
+:root {
+  /* Paleta */
+  --rose-900: #7C3140;
+  --rose-700: #A05365;
+  --rose-300: #E4C9CF;
+  
+  /* [Refatorado] Cores de fundo nomeadas */
+  --beige-light: #F6ECEE; /* O bege-rosado original, agora usado nos badges */
+  --beige: #E8E0D9;       /* O novo fundo principal (bege-pedra) */
+  --bg-white: #fff;
+  
+  /* Tons neutros e layout */
+  --text-color: #333;
+  --text-muted: #6b7280;
+  --line: #e0d5cb; /* Linha com base no novo bege */
+  --radius: 16px;
+  --container: min(92vw, 1140px);
+  --shadow: 0 10px 26px rgba(0, 0, 0, .08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* [Refatorado] Cor de fundo principal atualizada */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--beige);
+  color: var(--text-color);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Em style.css */
+
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  
+  /* [ALTERADO] Cor mais suave */
+  color: var(--rose-700); 
+  
+  /* [NOVO] Garante o peso mais leve disponível */
+  font-weight: 400; 
+  
+  margin-bottom: .6rem;
+  line-height: 1.3;
+}
+h1 { font-size: clamp(30px, 6vw, 56px); }
+h2 { font-size: clamp(24px, 4.4vw, 36px); }
+
+.container {
+  width: var(--container);
+  margin: auto;
+}
+
+.section {
+  padding: clamp(40px, 8vw, 70px) 0;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ===== Header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-white);
+  /* [Refatorado] Sombra sutil para destacar do fundo */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  height: 74px; /* Altura fixa para consistência */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo__circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0 55%, #f2dfe3 56% 100%);
+  border: 2px solid #ead9de;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 2px 6px rgba(0, 0, 0, .05);
+  color: var(--rose-900);
+  flex-shrink: 0;
+}
+
+.logo__svg {
+  width: 72%;
+  height: 72%;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand b {
+  color: var(--rose-900);
+  font-size: 1.1rem;
+}
+
+.brand small {
+  color: var(--rose-700);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.nav__links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav__links a {
+  padding: .55rem .85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: background .2s ease;
+}
+
+.nav__links a:hover {
+  background: var(--beige-light);
+}
+
+/* Botão Hamburguer */
+.hamb {
+  display: none;
+  width: 46px;
+  height: 46px; /* [Refatorado] Quadrado para melhor área de toque */
+  border: 0;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.hamb__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--rose-300);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.hamb:hover .hamb__bg {
+  opacity: 0.5;
+}
+
+.hamb__bars {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 2px;
+  background: var(--rose-900);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.hamb__bars::before,
+.hamb__bars::after {
+  position: absolute;
+  left: 0;
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: var(--rose-900);
+  border-radius: 2px;
+  transition: transform .3s ease, top .3s ease;
+}
+
+.hamb__bars::before { top: -7px; }
+.hamb__bars::after { top: 7px; }
+
+/* [Refatorado] Animação do 'X' do hamburguer */
+.hamb[aria-expanded="true"] .hamb__bars {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.hamb[aria-expanded="true"] .hamb__bars::before {
+  top: 0;
+  transform: rotate(90deg);
+}
+.hamb[aria-expanded="true"] .hamb__bars::after {
+  top: 0;
+  transform: rotate(0deg);
+  opacity: 0; /* Esconde a barra do meio no X */
+}
+
+/* Menu Mobile */
+@media (max-width: 900px) {
+  /* [Correção] Adiciona gap no nav mobile para respiro */
+  .nav {
+    gap: 1rem;
+  }
+  
+  .hamb {
+    display: block;
+  }
+
+  .nav__links {
+    position: fixed;
+    /* [Refatorado] Alinhado com a altura do header */
+    inset: 74px 12px auto 12px;
+    flex-direction: column;
+    background: var(--bg-white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .12);
+    padding: 10px;
+    
+    /* [Refatorado] Animação de entrada */
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    visibility: hidden;
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+  }
+
+  .nav__links.show {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+  }
+
+  .nav__links a {
+    font-size: 18px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .nav__links a+a {
+    border-top: 1px dashed rgba(124, 49, 64, .25);
+  }
+}
+
+/* ===== [Refatorado] Novo Hero Animado ===== */
+.hero {
+  padding: clamp(40px, 10vw, 80px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--rose-700);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: all .25s ease;
+}
+.hero__badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.1);
+}
+.hero__badge svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--rose-700);
+}
+
+.hero__title {
+  font-size: clamp(2.2rem, 7vw, 3.75rem); /* 60px */
+  font-weight: 400;
+  line-height: 1.2;
+  max-width: 700px;
+  color: var(--rose-900);
+  margin: 0 auto; /* Simplificado */
+  
+  /* [NOVO] Isso melhora o balanceamento do texto 
+     em múltiplas linhas, ajudando na percepção 
+     de "centro" no desktop. */
+  text-wrap: balance;
+}
+
+/* Container da palavra animada */
+
+/* Container da palavra animada */
+.hero__title-animated {
+  position: relative;
+  
+  /* [ALTERADO] De 'inline-block' para 'block'.
+     Isso força a palavra animada para sua própria linha, 
+     resolvendo o corte no mobile e melhorando 
+     a centralização em todas as telas. */
+  display: block;
+  
+  font-weight: 500; /* Cinzel-Medium */
+  color: var(--rose-900);
+  padding-bottom: 4px;
+  /* Ajusta a altura para conter a animação */
+  height: 1.2em;
+  
+  /* [REMOVIDO] 'vertical-align' não é mais 
+     necessário em um elemento de bloco. */
+}
+.hero__title-word {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  /* Animação: nome, duração, tipo, loop */
+  animation: heroWordRotate 10s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+/* Delay para cada palavra */
+.hero__title-word:nth-child(1) { animation-delay: 0s; }
+.hero__title-word:nth-child(2) { animation-delay: 2.5s; }
+.hero__title-word:nth-child(3) { animation-delay: 5s; }
+.hero__title-word:nth-child(4) { animation-delay: 7.5s; }
+
+/* Keyframes da Animação (Subir, Ficar, Descer) */
+@keyframes heroWordRotate {
+  0%, 100% { transform: translateY(100%); opacity: 0; } /* Começa embaixo */
+  5%, 20% { transform: translateY(0); opacity: 1; }  /* Sobe e fica */
+  25% { transform: translateY(-100%); opacity: 0; } /* Sai por cima */
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.15rem); /* 18px */
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* Botões (Genérico) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .85rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all .25s ease;
+  border: 1px solid transparent;
+}
+
+.btn--brand {
+  background: var(--rose-900);
+  color: var(--bg-white);
+  box-shadow: 0 6px 18px rgba(124, 49, 64, .22);
+}
+
+.btn--brand:hover {
+  background: #6E2C3A;
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  border: 1px solid var(--rose-700);
+  background: transparent;
+  color: var(--rose-700);
+}
+.btn--ghost:hover {
+  background: var(--rose-900);
+  border-color: var(--rose-900);
+  color: var(--bg-white);
+  transform: translateY(-2px);
+}
+
+/* Foto do Hero não é mais usada neste layout */
+.hero__photo { display: none; }
+
+/* ===== Serviços ===== */
+.services {
+  display: grid;
+  /* [Refatorado] Grid fluido e responsivo */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+    
+.service {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all .3s ease;
+}
+
+.service .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  /* [Refatorado] Fundo branco para destacar ícone */
+  background: var(--bg-white); 
+  transition: all .3s ease;
+}
+
+.service h3 {
+  font-size: 1.15rem; /* 18px */
+  margin-bottom: 6px;
+  color: var(--rose-900);
+  transition: color .3s ease;
+}
+
+.service p {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  margin-bottom: 0;
+  transition: color .3s ease;
+}
+
+.service:hover {
+  background: var(--rose-900);
+  color: var(--bg-white);
+  box-shadow: 0 10px 24px rgba(116, 49, 66, .25);
+  transform: translateY(-4px);
+  border-color: var(--rose-900);
+}
+
+.service:hover h3 {
+  /* [Refatorado] Ajuste da cor de hover */
+  color: var(--beige-light); 
+}
+.service:hover p {
+  color: var(--bg-white);
+}
+
+.service:hover .icon {
+  border-color: var(--rose-700);
+}
+
+.service:hover svg {
+  stroke: var(--rose-900); /* Ícone mantém a cor da marca */
+}
+
+/* ===== Quem sou ===== */
+.about {
+  display: grid;
+  gap: 30px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: 1fr 0.9fr;
+  }
+}
+
+.about p {
+  color: var(--text-color);
+}
+
+.badges {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 0;
+}
+
+.badges li {
+  background: var(--rose-900);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(124, 49, 64, 0.25);
+  transition: all 0.25s ease;
+}
+
+.badges li:hover {
+  background: var(--rose-700);
+  transform: translateY(-2px);
+}
+
+/* Carrossel genérico */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden; /* [Refatorado] Overflow local para conter o track */
+  border-radius: var(--radius);
+  background: var(--bg-white);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform .6s ease-in-out;
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-300);
+  background: var(--bg-white);
+  opacity: .7;
+  cursor: pointer;
+  padding: 0;
+  transition: all .2s ease;
+}
+
+.carousel-dots button[aria-current="true"] {
+  background: var(--rose-900);
+  opacity: 1;
+  transform: scale(1.1);
+  border-color: var(--rose-900);
+}
+/* ===== Quem sou - Imagem Estática com Overlay ===== */
+.about-static-image-wrapper {
+  position: relative; /* Essencial para posicionar o overlay */
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden; /* Garante que a imagem e o overlay fiquem dentro do wrapper */
+  
+  /* Definir uma altura ou proporção para o wrapper */
+  /* Recomendo ajustar este 'aspect-ratio' para controlar a altura da imagem.
+     Se a imagem for vertical (3:4) ou quadrada (1:1), ajuste aqui.
+     Deixei como 4/5 para dar um pouco mais de altura que o 4/3 original,
+     mas ainda assim permitir um corte suave na parte inferior. */
+  aspect-ratio: 4/5; /* Exemplo: um pouco mais alto que 4/3 */
+  /* Ou, se preferir uma altura fixa em desktop:
+  max-height: 500px; */
+  background-color: var(--beige); /* Cor de fundo para caso a imagem não preencha tudo */
+}
+
+.about-static-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a imagem cobrir todo o espaço, cortando se necessário */
+  object-position: top center; /* Garante que a parte superior (cabeça) da pessoa seja visível */
+  display: block; /* Remove espaço extra abaixo da imagem */
+}
+
+.image-overlay-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%; /* Altura do overlay, ajuste conforme necessário */
+  
+  /* Gradiente da cor do fundo do site para transparente */
+  background: linear-gradient(to top, var(--beige) 0%, transparent 100%);
+  
+  /* Certifique-se de que a cor do fundo do overlay seja a mesma do body */
+  /* Se você mudar o --beige no futuro, o overlay mudará automaticamente */
+  pointer-events: none; /* Permite clicar através do overlay se houver links */
+}
+
+/* Ajustes responsivos para o overlay, se necessário */
+@media (max-width: 600px) {
+  .about-static-image-wrapper {
+    aspect-ratio: 1/1; /* Pode usar quadrado no celular para um visual mais equilibrado */
+  }
+  .image-overlay-mask {
+    height: 45%; /* Aumentar um pouco o overlay no mobile para um corte mais suave */
+  }
+}
+/* ===== Depoimentos ===== */
+.testi {
+  /* [Refatorado] overflow:hidden local para conter o carrossel */
+  overflow: hidden;
+}
+
+/* [Refatorado] Reutilizando a classe .carousel-wrapper */
+.testi-track {
+  background: transparent; /* O wrapper não precisa de fundo aqui */
+  gap: 16px; /* Espaçamento entre slides */
+}
+
+/* [Correção] Bug de responsividade: slide deve ter 100% */
+.testi-track .carousel-slide {
+  min-width: 100%;
+}
+
+.testi-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .06);
+}
+
+.testi-card p {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.testi-meta {
+  color: var(--rose-900);
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+/* [Refatorado] Dots agora são .carousel-dots e estão no wrapper */
+.testi-dots-wrapper {
+  position: relative;
+  margin-top: 16px;
+  /* Resetando o posicionamento absoluto */
+  .carousel-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+  }
+}
+
+/* ===== [NOVO] Seção de Blog / Informações ===== */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.blog-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden; /* Para conter a imagem */
+  display: flex;
+  flex-direction: column;
+  transition: all .3s ease;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.1);
+}
+
+.blog-card__image-wrap {
+  aspect-ratio: 16/10;
+  background: var(--beige-light);
+  position: relative;
+}
+/* Placeholder de Imagem */
+.blog-card__image-wrap::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  color: var(--rose-700);
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.1rem;
+}
+
+.blog-card__content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Faz o card preencher o espaço */
+}
+
+.blog-card__category {
+  display: inline-block;
+  background: var(--beige-light); /* [Refatorado] Cor de badge ajustada */
+  color: var(--rose-900);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.blog-card__content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.blog-card__content p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  flex-grow: 1; /* Empurra o link para baixo */
+}
+
+.blog-card__readmore {
+  font-weight: 800;
+  color: var(--rose-900);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer; /* Adicionado cursor */
+}
+.blog-card__readmore:hover {
+  text-decoration: underline;
+}
+
+/* ===== FAQ ===== */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+  max-width: 800px; /* Melhora a legibilidade */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faq details {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-white);
+  padding: 16px 20px;
+  box-shadow: 0 6px 16px rgba(124, 49, 64, 0.04);
+  transition: all 0.25s ease;
+}
+
+.faq details:hover {
+  box-shadow: 0 8px 20px rgba(124, 49, 64, 0.08);
+  transform: translateY(-2px);
+}
+
+.faq summary {
+  font-weight: 700;
+  color: var(--rose-900);
+  cursor: pointer;
+  list-style: none; /* Remove o marcador padrão */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color .2s ease;
+}
+
+/* [Refatorado] Seta do FAQ com CSS */
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--rose-900);
+  transition: transform .3s ease;
+}
+
+.faq details[open] summary::after {
+  content: "–"; /* Sinal de menos */
+  transform: rotate(0deg);
+}
+
+.faq details[open] summary {
+  color: var(--rose-700);
+}
+
+.faq .ans {
+  margin-top: 12px;
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ===== Contato ===== */
+.contato-grid {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .contato-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.address-box {
+  background: var(--bg-white);
+  border-left: 4px solid var(--rose-900);
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .05);
+  font-style: normal;
+  margin-bottom: 1.5rem;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+  border: 1px solid var(--line);
+}
+
+.map-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Footer ===== */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Botão Flutuante WhatsApp ===== */
+.btn-whats-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rose-900);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 14px;
+  box-shadow: 0 10px 28px rgba(124, 49, 64, .28);
+  font-weight: 800;
+  z-index: 60;
+  transition: all .25s ease;
+}
+
+.btn-whats-float:hover {
+  background: #6E2C3A;
+  transform: translateY(-2px);
+}
+
+.icon-whats {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.whats-text {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all .3s ease;
+}
+
+/* Estado expandido do botão (1º clique) */
+.btn-whats-float.expanded {
+  padding: 14px 20px;
+}
+
+.btn-whats-float.expanded .whats-text {
+  opacity: 1;
+  max-width: 140px;
+}
+
+/* ===== [NOVO] Modal de Artigos ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  
+  /* Oculto por padrão */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  position: relative;
+  
+  /* Animação de entrada */
+  transform: scale(0.95);
+  transition: transform .3s ease;
+}
+.modal-overlay.show .modal-content {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--rose-900);
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  z-index: 110;
+  transition: all .2s ease;
+}
+.modal-close-btn:hover {
+  background: var(--beige-light);
+  transform: rotate(90deg);
+}
+
+.modal-article-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--beige-light); /* Fundo para a imagem */
+}
+
+.modal-article-content {
+  padding: clamp(1rem, 5vw, 2.5rem);
+}
+.modal-article-content h2 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin-bottom: 1rem;
+}
+.modal-article-content p {
+  color: var(--text-color);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.modal-article-content p:last-child {
+  margin-bottom: 0;
+}
+/* Em style.css (adicionar ao final) */
+
+/* Usa a fonte 'Inter' nos cards de Serviço */
+.service h3 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700; /* Bold (Inter) */
+  font-size: 1.05rem; /* Ajuste fino de tamanho */
+  color: var(--rose-900); /* Cor escura funciona bem com Inter */
+}
+
+/* Usa a fonte 'Inter' nos cards do Blog */
+.blog-card__content h3 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700; /* Bold (Inter) */
+  font-size: 1.15rem; /* Ajuste fino de tamanho */
+  color: var(--rose-900);
+}
+/* --- Estilos Adicionais / Sobrescritas --- */
+
+/* Justificar o texto da seção "Quem sou" */
+.about p {
+  text-align: justify;
+}
+/* --- Sobrescritas Fortes para Carrossel de Depoimentos (Mobile) --- */
+
+/* Garante que o container do carrossel se ajuste à altura do slide */
+.carousel-wrapper#testi-carousel {
+  height: auto !important; /* Força a altura automática */
+  max-height: fit-content !important; /* Permite crescer conforme o conteúdo */
+  overflow: hidden !important; /* Garante que o conteúdo não vaze */
+  box-sizing: border-box !important; /* Inclui padding e borda na altura */
+}
+
+/* Garante que o track do carrossel também se ajuste */
+.carousel-wrapper#testi-carousel .carousel-track {
+  height: auto !important; /* Essencial para a altura dinâmica */
+  align-items: flex-start !important; /* Alinha o conteúdo ao topo */
+  box-sizing: border-box !important;
+}
+
+/* Garante que cada slide individual se ajuste à altura do seu conteúdo */
+.carousel-wrapper#testi-carousel .carousel-slide {
+  height: auto !important; /* Força cada slide a se ajustar */
+  min-height: auto !important; /* Remove qualquer mínimo que possa impedir */
+  display: flex !important; /* Garante que o conteúdo interno (testi-card) seja tratado como flex item */
+  flex-direction: column !important; /* Permite que o conteúdo interno ocupe 100% da altura do slide */
+  box-sizing: border-box !important;
+}
+
+/* Garante que o card de depoimento interno não tenha restrições de altura */
+.testi-card {
+  height: auto !important; /* Permite que o card interno cresça */
+  flex-grow: 1 !important; /* Ocupa o espaço disponível dentro do slide */
+  box-sizing: border-box !important;
+  /* Garante que o texto não seja cortado verticalmente dentro do card */
+  white-space: normal !important; 
+  overflow: visible !important;
+}
+
+/* Opcional: Aumentar um pouco o padding inferior do card para depoimentos longos */
+.testi-card p {
+  padding-bottom: 10px; /* Adiciona um espaço extra na parte de baixo do parágrafo */
+}
+
+/* Ajusta os dots para não ficarem escondidos */
+.testi-dots-wrapper {
+  position: relative !important; /* Se absolute estiver causando problemas */
+  margin-top: 20px !important; /* Garante espaço abaixo do carrossel */
+  padding-bottom: 0 !important; /* Remove padding que possa puxar pra cima */
+  bottom: auto !important; /* Remove fixação na parte inferior do pai */
+  left: auto !important;
+  width: auto !important;
+}
+.testi-dots-wrapper .carousel-dots {
+  position: static !important;
+  transform: none !important;
+}
+/* Garante que o carrossel de depoimentos ocupe 100% da largura disponível */
+#testi-carousel {
+  width: 100%;
+}
+
+/* Cada slide usa exatamente 100% da largura */
+#testi-carousel .carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+/* Mobile: um pouco menos de padding para caber confortável na tela */
+@media (max-width: 600px) {
+  .testi-card {
+    padding: 18px 16px;
+  }
+}
